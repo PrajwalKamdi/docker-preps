@@ -38,3 +38,6 @@ jobs:
 
       - name: Verify backend
         run: node --check index.js
+
+      - name: Build Docker image
+        run: docker build -t khiladee-backend:${{ github.sha }} .
