@@ -1,18 +1,21 @@
 
-name: Backend CI
+name: Backend CI and ECR Push
 
 on:
   push:
     branches:
       - develop
-      - main
+
   pull_request:
     branches:
       - develop
-      - main
+
+permissions:
+  contents: read
+  id-token: write
 
 jobs:
-  backend-test:
+  backend-build-and-push:
     runs-on: ubuntu-latest
 
     defaults:
@@ -36,8 +39,31 @@ jobs:
       - name: Run tests
         run: npm test --if-present
 
-      - name: Verify backend
+      - name: Verify backend syntax
         run: node --check index.js
 
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::387886938799:role/GitHubActionsECRPushRole
+          aws-region: ap-south-1
+
+      - name: Login to Amazon ECR
+        id: login-ecr
+        uses: aws-actions/amazon-ecr-login@v2
+
       - name: Build Docker image
-        run: docker build -t khiladee-backend:${{ github.sha }} .
+        run: |
+          docker build -t khiladee-backend:${{ github.sha }} .
+
+      - name: Tag and Push Docker image to ECR
+        env:
+          ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}
+          ECR_REPOSITORY: khiladee-backend
+          IMAGE_TAG: ${{ github.sha }}
+        run: |
+          docker tag khiladee-backend:${IMAGE_TAG} \
+            ${ECR_REGISTRY}/${ECR_REPOSITORY}:${IMAGE_TAG}
+
+          docker push \
+            ${ECR_REGISTRY}/${ECR_REPOSITORY}:${IMAGE_TAG}
