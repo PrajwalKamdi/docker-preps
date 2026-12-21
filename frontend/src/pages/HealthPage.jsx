@@ -63,7 +63,7 @@ export default function HealthPage() {
   const isDbConnected = health?.db === 'connected'
 
   return (
-    <main className="min-h-[calc(100vh-4rem)] bg-slate-950 text-slate-100 flex items-center justify-center p-6">
+    <main className="min-h-[calc(100vh-4rem)] lg:min-h-screen bg-slate-950 text-slate-100 flex items-center justify-center p-6">
       <div className="w-full max-w-lg rounded-2xl border border-slate-800 bg-slate-900/80 p-8 shadow-2xl">
         <header className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-6">
           <div>

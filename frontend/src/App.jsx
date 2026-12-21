@@ -1,7 +1,12 @@
 import { useCallback, useEffect, useState } from 'react'
+import SidebarLayout from './components/SidebarLayout.jsx'
 import AuthPage from './pages/AuthPage.jsx'
+import DashboardPage from './pages/DashboardPage.jsx'
 import HealthPage from './pages/HealthPage.jsx'
 import HomePage from './pages/HomePage.jsx'
+import OrdersPage from './pages/OrdersPage.jsx'
+import SalesPage from './pages/SalesPage.jsx'
+import UsersPage from './pages/UsersPage.jsx'
 
 const STORAGE_KEY = 'dockerpreps_user'
 
@@ -14,23 +19,35 @@ function loadStoredUser() {
   }
 }
 
-function getPageFromPath(pathname, hasUser) {
-  if (pathname === '/health') return 'health'
-  if (pathname === '/home') return hasUser ? 'home' : 'auth'
-  if (pathname === '/login') return hasUser ? 'home' : 'auth'
-  return hasUser ? 'home' : 'auth'
-}
-
 const PAGE_PATHS = {
   auth: '/login',
+  dashboard: '/dashboard',
+  users: '/users',
+  orders: '/orders',
+  sales: '/sales',
   home: '/home',
   health: '/health',
 }
 
 const PAGE_TITLES = {
   auth: 'Sign In / Sign Up',
+  dashboard: 'Dashboard',
+  users: 'Users',
+  orders: 'Orders',
+  sales: 'Sales',
   home: 'Home',
   health: 'Backend Health Status',
+}
+
+function getPageFromPath(pathname, hasUser) {
+  if (pathname === '/dashboard') return 'dashboard'
+  if (pathname === '/users') return 'users'
+  if (pathname === '/orders') return 'orders'
+  if (pathname === '/sales') return 'sales'
+  if (pathname === '/health') return 'health'
+  if (pathname === '/home') return hasUser ? 'home' : 'dashboard'
+  if (pathname === '/login') return hasUser ? 'dashboard' : 'auth'
+  return hasUser ? 'dashboard' : 'auth'
 }
 
 function App() {
@@ -70,7 +87,7 @@ function App() {
     } catch {
       // Ignore storage quota / private mode errors
     }
-    navigate('home')
+    navigate('dashboard')
   }
 
   function handleSignOut() {
@@ -83,69 +100,51 @@ function App() {
     navigate('auth')
   }
 
+  if (page === 'auth') {
+    return (
+      <div className="min-h-screen bg-slate-950 text-slate-100">
+        <header className="h-16 border-b border-slate-800 bg-slate-900/70 backdrop-blur">
+          <div className="mx-auto flex h-full max-w-5xl items-center justify-between px-6">
+            <span className="text-sm font-semibold tracking-wide text-white">
+              DockerPreps
+            </span>
+            <nav aria-label="Primary" className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => navigate('dashboard')}
+                className="min-h-10 rounded-lg px-3.5 py-2 text-sm font-medium text-slate-300 transition hover:bg-slate-800 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400"
+              >
+                Dashboard
+              </button>
+              <button
+                type="button"
+                onClick={() => navigate('health')}
+                className="min-h-10 rounded-lg px-3.5 py-2 text-sm font-medium text-slate-300 transition hover:bg-slate-800 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400"
+              >
+                Health
+              </button>
+            </nav>
+          </div>
+        </header>
+        <AuthPage onAuthSuccess={handleAuthSuccess} />
+      </div>
+    )
+  }
+
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100">
-      <header className="h-16 border-b border-slate-800 bg-slate-900/70 backdrop-blur">
-        <div className="mx-auto flex h-full max-w-4xl items-center justify-between px-6">
-          <span className="text-sm font-semibold tracking-wide text-white">
-            DockerPreps
-          </span>
-          <nav aria-label="Primary" className="flex items-center gap-2">
-            {user ? (
-              <button
-                type="button"
-                onClick={() => navigate('home')}
-                aria-current={page === 'home' ? 'page' : undefined}
-                className={`min-h-10 rounded-lg px-3.5 py-2 text-sm font-medium transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400 ${
-                  page === 'home'
-                    ? 'bg-indigo-600 text-white'
-                    : 'text-slate-300 hover:bg-slate-800 hover:text-white'
-                }`}
-              >
-                Home
-              </button>
-            ) : (
-              <button
-                type="button"
-                onClick={() => navigate('auth')}
-                aria-current={page === 'auth' ? 'page' : undefined}
-                className={`min-h-10 rounded-lg px-3.5 py-2 text-sm font-medium transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400 ${
-                  page === 'auth'
-                    ? 'bg-indigo-600 text-white'
-                    : 'text-slate-300 hover:bg-slate-800 hover:text-white'
-                }`}
-              >
-                Sign In / Up
-              </button>
-            )}
-
-            <button
-              type="button"
-              onClick={() => navigate('health')}
-              aria-current={page === 'health' ? 'page' : undefined}
-              className={`min-h-10 rounded-lg px-3.5 py-2 text-sm font-medium transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400 ${
-                page === 'health'
-                  ? 'bg-indigo-600 text-white'
-                  : 'text-slate-300 hover:bg-slate-800 hover:text-white'
-              }`}
-            >
-              Health
-            </button>
-
-            {user && (
-              <button
-                type="button"
-                onClick={handleSignOut}
-                className="min-h-10 rounded-lg border border-slate-700 px-3.5 py-2 text-sm font-medium text-slate-300 transition hover:bg-slate-800 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400"
-              >
-                Sign Out
-              </button>
-            )}
-          </nav>
-        </div>
-      </header>
-
-      {page === 'home' && user ? (
+    <SidebarLayout
+      activePage={page}
+      onNavigate={navigate}
+      user={user}
+      onSignOut={handleSignOut}
+    >
+      {page === 'users' ? (
+        <UsersPage />
+      ) : page === 'orders' ? (
+        <OrdersPage />
+      ) : page === 'sales' ? (
+        <SalesPage />
+      ) : page === 'home' ? (
         <HomePage
           user={user}
           onOpenHealth={() => navigate('health')}
@@ -154,9 +153,9 @@ function App() {
       ) : page === 'health' ? (
         <HealthPage />
       ) : (
-        <AuthPage onAuthSuccess={handleAuthSuccess} />
+        <DashboardPage onNavigate={navigate} />
       )}
-    </div>
+    </SidebarLayout>
   )
 }
 

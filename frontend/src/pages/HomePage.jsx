@@ -6,7 +6,7 @@ export default function HomePage({ user, onOpenHealth, onSignOut }) {
   const displayName = user?.username || user?.email?.split('@')[0] || 'there'
 
   return (
-    <main className="min-h-[calc(100vh-4rem)] bg-slate-950 text-slate-100 py-10 px-6">
+    <main className="min-h-[calc(100vh-4rem)] lg:min-h-screen bg-slate-950 text-slate-100 py-10 px-6">
       <div className="mx-auto max-w-4xl space-y-8">
         <section className="overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/80 shadow-2xl">
           <div className="grid gap-8 p-8 md:grid-cols-2 md:items-center">

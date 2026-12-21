@@ -1,0 +1,215 @@
+export const DASHBOARD_STATS = [
+  {
+    id: 'revenue',
+    label: 'Total Revenue',
+    value: '₹12,48,500',
+    change: '+14.2%',
+    trend: 'up',
+    sublabel: 'vs last month',
+  },
+  {
+    id: 'orders',
+    label: 'Total Orders',
+    value: '1,284',
+    change: '+8.6%',
+    trend: 'up',
+    sublabel: 'vs last month',
+  },
+  {
+    id: 'users',
+    label: 'Active Users',
+    value: '3,942',
+    change: '+11.4%',
+    trend: 'up',
+    sublabel: 'vs last month',
+  },
+  {
+    id: 'refunds',
+    label: 'Refund Rate',
+    value: '1.8%',
+    change: '-0.4%',
+    trend: 'up',
+    sublabel: 'improvement',
+  },
+]
+
+export const MONTHLY_SALES = [
+  { month: 'Jul', revenue: 142000, orders: 162, avgOrder: 877, growth: '+4.1%' },
+  { month: 'Aug', revenue: 168500, orders: 189, avgOrder: 892, growth: '+18.7%' },
+  { month: 'Sep', revenue: 159000, orders: 174, avgOrder: 914, growth: '-5.6%' },
+  { month: 'Oct', revenue: 215000, orders: 224, avgOrder: 960, growth: '+35.2%' },
+  { month: 'Nov', revenue: 256000, orders: 253, avgOrder: 1012, growth: '+19.1%' },
+  { month: 'Dec', revenue: 308000, orders: 282, avgOrder: 1092, growth: '+20.3%' },
+]
+
+export const TOP_PRODUCTS = [
+  { id: 'prod-1', name: 'Cloud Pro Subscription', units: 412, revenue: '₹4,94,400', share: 88 },
+  { id: 'prod-2', name: 'Docker Starter Kit', units: 318, revenue: '₹3,18,000', share: 64 },
+  { id: 'prod-3', name: 'CI/CD Pipeline Pack', units: 229, revenue: '₹2,51,900', share: 51 },
+  { id: 'prod-4', name: 'Team Monitoring Add-on', units: 165, revenue: '₹1,84,200', share: 39 },
+]
+
+export const USERS_DATA = [
+  {
+    id: 'USR-1001',
+    name: 'Aarav Sharma',
+    email: 'aarav.sharma@example.com',
+    role: 'Admin',
+    status: 'Active',
+    orders: 24,
+    joined: '12 Jan 2026',
+  },
+  {
+    id: 'USR-1002',
+    name: 'Priya Patel',
+    email: 'priya.patel@example.com',
+    role: 'Customer',
+    status: 'Active',
+    orders: 14,
+    joined: '03 Feb 2026',
+  },
+  {
+    id: 'USR-1003',
+    name: 'Rohan Mehta',
+    email: 'rohan.mehta@example.com',
+    role: 'Manager',
+    status: 'Active',
+    orders: 9,
+    joined: '19 Mar 2026',
+  },
+  {
+    id: 'USR-1004',
+    name: 'Ananya Verma',
+    email: 'ananya.verma@example.com',
+    role: 'Customer',
+    status: 'Pending',
+    orders: 2,
+    joined: '08 May 2026',
+  },
+  {
+    id: 'USR-1005',
+    name: 'Vikram Nair',
+    email: 'vikram.nair@example.com',
+    role: 'Customer',
+    status: 'Active',
+    orders: 18,
+    joined: '27 Jun 2026',
+  },
+  {
+    id: 'USR-1006',
+    name: 'Sneha Joshi',
+    email: 'sneha.joshi@example.com',
+    role: 'Customer',
+    status: 'Inactive',
+    orders: 5,
+    joined: '14 Aug 2026',
+  },
+  {
+    id: 'USR-1007',
+    name: 'Karan Kulkarni',
+    email: 'karan.k@example.com',
+    role: 'Manager',
+    status: 'Active',
+    orders: 11,
+    joined: '22 Sep 2026',
+  },
+  {
+    id: 'USR-1008',
+    name: 'Neha Deshmukh',
+    email: 'neha.d@example.com',
+    role: 'Customer',
+    status: 'Pending',
+    orders: 1,
+    joined: '05 Nov 2026',
+  },
+]
+
+export const ORDERS_DATA = [
+  {
+    id: 'ORD-5041',
+    customer: 'Aarav Sharma',
+    product: 'Cloud Pro Subscription',
+    amount: '₹4,800',
+    payment: 'Paid',
+    status: 'Delivered',
+    date: '19 Dec 2026',
+  },
+  {
+    id: 'ORD-5042',
+    customer: 'Priya Patel',
+    product: 'Docker Starter Kit',
+    amount: '₹2,500',
+    payment: 'Paid',
+    status: 'Shipped',
+    date: '19 Dec 2026',
+  },
+  {
+    id: 'ORD-5043',
+    customer: 'Rohan Mehta',
+    product: 'CI/CD Pipeline Pack',
+    amount: '₹3,200',
+    payment: 'Paid',
+    status: 'Processing',
+    date: '18 Dec 2026',
+  },
+  {
+    id: 'ORD-5044',
+    customer: 'Ananya Verma',
+    product: 'Team Monitoring Add-on',
+    amount: '₹1,800',
+    payment: 'Pending',
+    status: 'Processing',
+    date: '17 Dec 2026',
+  },
+  {
+    id: 'ORD-5045',
+    customer: 'Vikram Nair',
+    product: 'Cloud Pro Subscription',
+    amount: '₹4,800',
+    payment: 'Paid',
+    status: 'Delivered',
+    date: '16 Dec 2026',
+  },
+  {
+    id: 'ORD-5046',
+    customer: 'Sneha Joshi',
+    product: 'Docker Starter Kit',
+    amount: '₹2,500',
+    payment: 'Refunded',
+    status: 'Cancelled',
+    date: '15 Dec 2026',
+  },
+  {
+    id: 'ORD-5047',
+    customer: 'Karan Kulkarni',
+    product: 'CI/CD Pipeline Pack',
+    amount: '₹3,200',
+    payment: 'Paid',
+    status: 'Delivered',
+    date: '14 Dec 2026',
+  },
+  {
+    id: 'ORD-5048',
+    customer: 'Neha Deshmukh',
+    product: 'Team Monitoring Add-on',
+    amount: '₹1,800',
+    payment: 'Paid',
+    status: 'Shipped',
+    date: '12 Dec 2026',
+  },
+]
+
+export const RECENT_ACTIVITY = [
+  { id: 'act-1', text: 'Order #ORD-5041 delivered to Aarav Sharma', time: '12 mins ago' },
+  { id: 'act-2', text: 'New user Neha Deshmukh joined the platform', time: '1 hour ago' },
+  { id: 'act-3', text: 'Order #ORD-5042 shipped via Express Courier', time: '3 hours ago' },
+  { id: 'act-4', text: 'Refund processed for order #ORD-5046', time: 'Yesterday' },
+]
+
+export function formatINR(amount) {
+  return new Intl.NumberFormat('en-IN', {
+    style: 'currency',
+    currency: 'INR',
+    maximumFractionDigits: 0,
+  }).format(amount)
+}
