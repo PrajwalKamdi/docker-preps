@@ -47,7 +47,7 @@ jobs:
       - name: Configure AWS credentials using OIDC
         uses: aws-actions/configure-aws-credentials@v4
         with:
-          role-to-assume: arn:aws:iam::387886938799:role/GitHubActionsFrontendDeployRole
+          role-to-assume: arn:aws:iam::387886938799:role/frontend-deploy-trust
           aws-region: ap-south-1
 
       - name: Deploy build to S3
